@@ -1,14 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Розклад подій</title>
-    <script type="module" crossorigin src="/assets/index-KCUJtUwi.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-xLjOjFr7.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<title>Паперові казки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Українські казки у вигляді тривимірних паперових книжок-розкладок: гортай сторінки, торкайся героїв, слухай пісні.">
+<meta property="og:title" content="Паперові казки">
+<meta property="og:description" content="Книжки-розкладки, у яких герої підводяться просто зі сторінок.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/webp" href="assets/kolobok-ball.webp">
+<style>
+@font-face{font-family:'Yeseva One';font-display:swap;src:url(assets/yeseva-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Yeseva One';font-display:swap;src:url(assets/yeseva-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alegreya;font-weight:400 900;font-display:swap;src:url(assets/alegreya-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Alegreya;font-weight:400 900;font-display:swap;src:url(assets/alegreya-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{color-scheme:light;--paper:#fffaf0;--ink:#2b1420;--spring:cubic-bezier(.3,1.65,.5,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1c1547;color:var(--ink);font:500 18px/1.4 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:'Yeseva One',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+img{display:block;max-width:none}
+
+/* ── вивіска ── */
+.sign{position:absolute;z-index:5;left:50%;top:0;translate:-50% 0;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:22px 40px 20px;text-align:center;background:var(--paper);border-radius:0 0 34px 34px;box-shadow:0 5px 0 rgba(43,20,32,.16),0 14px 26px rgba(43,20,32,.22)}
+.sign::after{content:"";position:absolute;inset:0 9px 9px;border:2px dashed #d9688a;border-top:0;border-radius:0 0 26px 26px;pointer-events:none}
+h1{font-size:clamp(34px,4.4vw,50px);line-height:1.05}
+.sign p{margin:6px auto 0;max-width:38ch;text-wrap:balance}
+
+/* ── полиця: кожна казка — окремий аркуш ── */
+main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tale{position:relative;display:flex;justify-content:center;min-height:max(100svh,700px)}
+.day{--sky:linear-gradient(#54b7e4,#bfe6ea 52%,#f4f4d4 74%);--ground:#23633f;--btn:#ffd256;--flood:#f2a92f;--board:#b3202c;--spine:#7f1420}
+.night{--sky:linear-gradient(#17153f,#3b2f8c 45%,#a266b4 74%);--ground:#231a4a;--btn:#ff8a76;--flood:#e0708a;--board:#432b86;--spine:#2a1a58;z-index:1}
+
+.sheet{position:absolute;inset:0;pointer-events:none}
+.sheet>div{position:absolute;inset:0;overflow:hidden;background:var(--sky)}
+@media(min-width:760px){.day .sheet{right:-40px}}
+.night .sheet{left:-34px;filter:drop-shadow(-5px 0 7px rgba(20,8,40,.42))}
+.night .sheet::before{content:"";position:absolute;inset:0;background:var(--paper);clip-path:url(#tear)}
+.night .sheet>div{left:7px;clip-path:url(#tear)}
+.sheet img,.sheet svg{position:absolute}
+.sheet img{filter:drop-shadow(1px 4px 3px rgba(20,8,40,.28))}
+.hills{left:0;bottom:0;width:100%;height:470px}
+.hills path{stroke:var(--paper);stroke-width:4;vector-effect:non-scaling-stroke}
+.front{left:0;bottom:0;width:100%;height:222px}
+.front path{fill:var(--ground);stroke:var(--paper);stroke-width:4;vector-effect:non-scaling-stroke}
+
+/* ── книжка ── */
+.tale a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-width:560px;padding:178px 20px 22px;color:var(--paper);text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
+.stand{--w:clamp(196px,min(24vw,37svh),440px);--t:calc(var(--w)*.11);width:var(--w);aspect-ratio:412/544;perspective:1300px;margin-bottom:20px;position:relative}
+.stand::after{content:"";position:absolute;left:-6%;right:-12%;bottom:-9px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,4,30,.55),transparent)}
+.book,.book *{position:absolute}
+.book{inset:0;z-index:1;transform-style:preserve-3d;transform:rotateX(calc(3deg + var(--rx,0deg))) rotateY(calc(-24deg + var(--ry,0deg)));transition:transform .7s cubic-bezier(.3,.9,.4,1)}
+.back{inset:-1% -1.5% -1% 0;background:var(--board);border-radius:3px;transform:translateZ(calc(var(--t)*-1))}
+.spine{left:0;top:-1%;bottom:-1%;width:var(--t);background:var(--spine);transform-origin:left;transform:rotateY(90deg)}
+.edge{right:0;top:0;bottom:0;width:var(--t);background:repeating-linear-gradient(90deg,#fff8e8 0 3px,#e2cfb4 3px 4px);transform-origin:right;transform:rotateY(-90deg)}
+.foot{left:0;right:0;bottom:0;height:var(--t);background:repeating-linear-gradient(#fff8e8 0 3px,#d9c4a8 3px 4px);transform-origin:bottom;transform:rotateX(90deg)}
+.page{inset:0;background:var(--paper);transform:translateZ(-1px)}
+.page img{inset:3%;width:94%;height:94%;object-fit:cover}
+.cover{inset:-1% -1.5% -1% 0;transform-style:preserve-3d;transform-origin:left;transform:translateZ(2px);transition:transform .85s cubic-bezier(.35,.75,.3,1)}
+.cover>*{inset:0;width:100%;height:100%;backface-visibility:hidden}
+.cover>img{border-radius:0 5px 5px 0}
+.lining{background:radial-gradient(circle,var(--btn) 0 2.500px,transparent 3px) 0 0/26px 26px,radial-gradient(circle,var(--paper) 0 1.500px,transparent 2px) 13px 13px/26px 26px,var(--board);border:7px solid var(--spine);transform:rotateY(180deg)}
+.cover>.bun{inset:auto;width:var(--d);height:auto;left:calc(50% - var(--d)/2);top:var(--y);transform:translateZ(14px);filter:drop-shadow(5px 8px 5px rgba(20,8,40,.4))}
+.day .bun{--d:53%;--y:38.500%}.night .bun{--d:48.500%;--y:39.500%}
+
+/* герої, складені між сторінками */
+.pop{bottom:var(--b,3%);left:var(--l);width:var(--s);transform-origin:50% 100%;transform:translateZ(0) rotateX(80deg) scale(.5);opacity:0;transition:transform .3s,opacity .12s;filter:drop-shadow(3px 5px 3px rgba(20,8,40,.35))}
+
+.open .book{transform:rotateX(calc(2deg + var(--rx,0deg))) rotateY(calc(-7deg + var(--ry,0deg))) translateX(9%)}
+.open .cover{transform:translateZ(2px) rotateY(-136deg)}
+.open .pop{opacity:1;transform:translateZ(var(--z)) rotate(var(--r,0deg));transition:transform .75s var(--spring) var(--k),opacity .1s var(--k)}
+
+/* підпис на землі */
+.about{position:relative;min-height:148px;text-align:center;max-width:430px;display:flex;flex-direction:column;align-items:center}
+h2{font-size:clamp(25px,2.500vw,32px);line-height:1.1}
+.about p{margin:5px 0 11px;text-wrap:balance}
+.read{margin-top:auto;padding:9px 26px 10px;border-radius:26px;background:var(--btn);color:var(--ink);font-weight:700;font-size:19px;line-height:1.3;transition:transform .2s}
+a:hover .read{transform:translateY(-2px)}
+a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
+
+/* сторінка перегортається в казку */
+#flood{position:fixed;z-index:9;left:var(--x,50%);top:var(--y,50%);width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);transform:scale(0);pointer-events:none}
+#flood.on{transform:scale(420);transition:transform .7s cubic-bezier(.6,0,.8,.5)}
+
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes twinkle{50%{opacity:.25}}
+.cloud{animation:drift 9s ease-in-out infinite alternate}.cloud.b{animation-duration:13s;animation-direction:alternate-reverse}
+.sun{overflow:visible}.rays{transform-box:fill-box;transform-origin:50% 50%;animation:turn 90s linear infinite}
+.stars path:nth-child(3n){animation:twinkle 3.4s infinite}.stars path:nth-child(4n+1){animation:twinkle 4.600s 1s infinite}
+
+@media(max-width:759px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .tale{min-height:0}
+  .tale a{padding-top:74px}.day a{padding-top:212px}
+  .night{margin-top:-16px}.night .sheet{left:0;top:-14px;filter:drop-shadow(0 -4px 6px rgba(20,8,40,.4))}
+  .night .sheet::before{clip-path:url(#tear-top)}.night .sheet>div{left:0;top:7px;clip-path:url(#tear-top)}
+  .stand{--w:min(60vw,260px)}
+  .sun{left:4%!important;top:150px!important;width:84px!important}.gone{right:3%!important;top:26px!important;width:66px!important}
+  .sign{padding:18px 26px 18px;width:calc(100vw - 32px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- рвані краї нічного аркуша -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="tear" clipPathUnits="objectBoundingBox"><path d="M.022,0 C.05,.04 .004,.08 .02,.13 S.046,.2 .018,.26 S.002,.35 .026,.4 S.044,.5 .016,.55 S.006,.64 .028,.69 S.04,.79 .014,.84 S.012,.94 .03,1 L1,1 L1,0Z"/></clipPath>
+  <clipPath id="tear-top" clipPathUnits="objectBoundingBox"><path d="M0,.014 C.05,.03 .1,.002 .16,.012 S.27,.026 .33,.01 S.45,.002 .5,.016 S.62,.026 .68,.01 S.8,.002 .86,.014 S.95,.024 1,.008 L1,1 L0,1Z"/></clipPath>
+</defs></svg>
+
+<main>
+  <header class="sign">
+    <h1>Паперові казки</h1>
+    <p>Книжки-розкладки, у яких герої підводяться просто зі сторінок</p>
+  </header>
+
+  <!-- Щоб додати нову казку, скопіюй один блок <section class="tale …">, зміни адресу, тексти й картинки.
+       .pop — фігурки, що вистрибують: --l ліворуч, --s ширина, --z наскільки близько, --k затримка. -->
+
+  <section class="tale day" data-flood="#f2a92f">
+    <div class="sheet" aria-hidden="true"><div>
+      <svg class="sun" viewBox="-60 -60 120 120" style="left:8%;top:44px;width:min(150px,22%)"><g class="rays" id="rays"></g><circle r="29" fill="#f7bd33" stroke="#fffaf0" stroke-width="2.500"/><g fill="#2b1420"><circle cx="-10" cy="-4" r="3.600"/><circle cx="10" cy="-4" r="3.600"/></g><g fill="#ee7b22" opacity=".6"><circle cx="-17" cy="6" r="5"/><circle cx="17" cy="6" r="5"/></g><path d="M-9,7 Q0,16 9,7" fill="none" stroke="#9c1c30" stroke-width="3" stroke-linecap="round"/></svg>
+      <img class="cloud" src="assets/day-cloud.webp" alt="" style="left:3%;top:236px;width:170px"><img class="cloud b" src="assets/day-cloud.webp" alt="" style="right:5%;top:196px;width:135px">
+      <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#a8d06a" d="M-10,150 C120,60 260,190 420,110 S700,60 810,140 V480 H-10Z"/><path fill="#f2b932" d="M-10,240 C140,160 300,260 460,190 S720,170 810,230 V480 H-10Z"/><path fill="#5fa544" d="M-10,300 C180,240 340,320 520,270 S740,260 810,300 V480 H-10Z"/></svg>
+      <img src="assets/day-birch.webp" alt="" style="left:15%;bottom:206px;width:100px"><img src="assets/day-tree.webp" alt="" style="left:-34px;bottom:176px;width:172px">
+      <img src="assets/day-sunflower.webp" alt="" style="right:9%;bottom:196px;width:74px"><img src="assets/day-sunflower.webp" alt="" style="right:17%;bottom:180px;width:58px"><img src="assets/day-fence.webp" alt="" style="right:3%;bottom:162px;width:150px"><img src="assets/day-mallow.webp" alt="" style="left:21%;bottom:164px;width:50px">
+      <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,30 C140,-6 280,44 430,20 S690,8 810,32 V210 H-10Z"/></svg>
+    </div></div>
+    <a href="kolobok/index.html">
+      <div class="stand"><div class="book">
+        <div class="back"></div><div class="spine"></div><div class="edge"></div><div class="foot"></div>
+        <div class="page"><img src="assets/kolobok-inside.webp" alt=""></div>
+        <img class="pop" src="assets/kolobok-hare.webp" alt="" style="--l:4%;--s:25%;--b:17%;--z:14px;--k:.24s"><img class="pop" src="assets/kolobok-baba.webp" alt="" style="--l:28%;--s:32%;--b:13%;--z:26px;--k:.3s"><img class="pop" src="assets/kolobok-fox.webp" alt="" style="--l:50%;--s:60%;--b:4%;--z:44px;--k:.38s"><img class="pop" src="assets/kolobok-ball.webp" alt="" style="--l:8%;--s:38%;--b:-3%;--z:86px;--k:.5s;--r:-8deg">
+        <div class="cover"><div class="lining"></div><img src="assets/kolobok-cover.webp" alt=""><img class="bun" src="assets/kolobok-ball.webp" alt=""></div>
+      </div></div>
+      <div class="about"><h2>Колобок</h2><p>Народна казка про втечу з підвіконня. З електрогітарою!</p><span class="read">Читати казку</span></div>
+    </a>
+  </section>
+
+  <section class="tale night" data-flood="#e0708a">
+    <div class="sheet" aria-hidden="true"><div>
+      <svg class="stars" id="stars" viewBox="0 0 800 520" preserveAspectRatio="xMidYMin slice" style="left:0;top:0;width:100%;height:520px"></svg>
+      <!-- тут мав би бути місяць, але його вкрали -->
+      <svg viewBox="-60 -60 120 120" class="gone" style="right:8%;top:44px;width:min(140px,21%)"><circle r="46" fill="rgba(255,255,255,.05)" stroke="#ffe9a3" stroke-width="2.600" stroke-dasharray="7 8" stroke-linecap="round"/><text y="13" text-anchor="middle" font-family="'Yeseva One',serif" font-size="40" fill="#ffe9a3">?</text></svg>
+      <img class="cloud" src="assets/night-cloud.webp" alt="" style="right:4%;top:232px;width:165px"><img class="cloud b" src="assets/night-cloud.webp" alt="" style="left:9%;top:200px;width:130px">
+      <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#7a56b0" d="M-10,130 C130,70 260,180 430,120 S690,50 810,130 V480 H-10Z"/><path fill="#55489f" d="M-10,220 C150,170 300,260 470,200 S720,170 810,220 V480 H-10Z"/><path fill="#3a3a86" d="M-10,300 C180,250 340,320 520,270 S740,250 810,290 V480 H-10Z"/></svg>
+      <img src="assets/night-house2.webp" alt="" style="right:20%;bottom:212px;width:92px"><img src="assets/night-house.webp" alt="" style="right:3%;bottom:180px;width:138px"><img src="assets/night-tree2.webp" alt="" style="left:15%;bottom:198px;width:104px"><img src="assets/night-tree.webp" alt="" style="left:2%;bottom:172px;width:142px">
+      <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,24 C130,44 270,-4 420,22 S680,40 810,14 V210 H-10Z"/></svg>
+    </div></div>
+    <a href="misiats/index.html">
+      <div class="stand"><div class="book">
+        <div class="back"></div><div class="spine"></div><div class="edge"></div><div class="foot"></div>
+        <div class="page"><img src="assets/misiats-inside.webp" alt=""></div>
+        <img class="pop" src="assets/misiats-ball.webp" alt="" style="--l:44%;--s:44%;--b:56%;--z:20px;--k:.24s;--r:6deg"><img class="pop" src="assets/misiats-owl.webp" alt="" style="--l:62%;--s:35%;--b:13%;--z:26px;--k:.32s"><img class="pop" src="assets/misiats-magpie.webp" alt="" style="--l:-4%;--s:65%;--b:7%;--z:48px;--k:.4s"><img class="pop" src="assets/misiats-hedgehog.webp" alt="" style="--l:62%;--s:32%;--b:-3%;--z:80px;--k:.5s"><img class="pop" src="assets/misiats-frog.webp" alt="" style="--l:40%;--s:24%;--b:-4%;--z:96px;--k:.56s">
+        <div class="cover"><div class="lining"></div><img src="assets/misiats-cover.webp" alt=""><img class="bun" src="assets/misiats-ball.webp" alt=""></div>
+      </div></div>
+      <div class="about"><h2>Як Сорока місяць украла</h2><p>Казка на ніч про найзухваліше пограбування на світі. Бери ліхтарик.</p><span class="read">Читати казку</span></div>
+    </a>
+  </section>
+</main>
+<div id="flood" aria-hidden="true"></div>
+
+<script>
+{
+  /* промені сонця та зорі */
+  document.getElementById('rays').innerHTML = Array.from({ length: 36 }, (_, i) => { const p = (k, r) => { const a = k * Math.PI / 18; return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`; }; return `<path d="M0,0 L${p(i, i % 2 ? 55 : 48)} L${p(i + 1, i % 2 ? 48 : 55)}Z" fill="${i % 2 ? '#ee8a22' : '#ffc93c'}"/>`; }).join('');
+  let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  document.getElementById('stars').innerHTML = Array.from({ length: 70 }, () => { const x = rnd() * 800, y = rnd() * 400, r = 2 + rnd() * 6, q = r * .28; return `<path fill="${['#fff6d8', '#ffe39a', '#c9f2e6'][rnd() * 3 | 0]}" d="M${x},${y - r} L${x + q},${y - q} L${x + r},${y} L${x + q},${y + q} L${x},${y + r} L${x - q},${y + q} L${x - r},${y} L${x - q},${y - q}Z"/>`; }).join('');
+
+  const flood = document.getElementById('flood'), calm = matchMedia('(prefers-reduced-motion: reduce)'), links = [...document.querySelectorAll('.tale a')];
+  let leaving = 0;
+  for (const a of links) {
+    const book = a.querySelector('.book'), open = on => a.classList.toggle('open', on);
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
+    a.addEventListener('pointerleave', () => { if (!leaving) { open(false); book.style.removeProperty('--rx'); book.style.removeProperty('--ry'); } });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) open(true); });
+    a.addEventListener('blur', () => { if (!leaving) open(false); });
+    a.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm.matches) return; const r = a.getBoundingClientRect(); book.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 16 + 'deg'); book.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 9 + 'deg'); });
+    a.addEventListener('click', e => { // спершу книжка розкривається, потім сторінка заливається її кольором
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button || calm.matches) return;
+      e.preventDefault(); if (leaving) return;
+      const wait = a.classList.contains('open') ? 60 : 950, r = book.getBoundingClientRect(); open(true);
+      flood.style.setProperty('--c', a.closest('.tale').dataset.flood); flood.style.setProperty('--x', r.left + r.width / 2 + 'px'); flood.style.setProperty('--y', r.top + r.height / 2 + 'px');
+      leaving = setTimeout(() => { flood.classList.add('on'); setTimeout(() => { location.href = a.href; }, 640); }, wait);
+    });
+  }
+  /* повернулися кнопкою «назад» — книжки знову закриті */
+  addEventListener('pageshow', () => { clearTimeout(leaving); leaving = 0; flood.classList.remove('on'); links.forEach(a => a.classList.remove('open')); });
+}
+</script>
+</body>
 </html>
