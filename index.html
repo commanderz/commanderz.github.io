@@ -29,29 +29,30 @@ h1{font-size:clamp(34px,4.4vw,50px);line-height:1.05}
 .sign p{margin:6px auto 0;max-width:38ch;text-wrap:balance}
 
 /* ── полиця: кожна казка — окремий аркуш ── */
-main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tale{position:relative;display:flex;justify-content:center;min-height:max(100svh,700px)}
 .day{--sky:linear-gradient(#54b7e4,#bfe6ea 52%,#f4f4d4 74%);--ground:#23633f;--btn:#ffd256;--flood:#f2a92f;--board:#b3202c;--spine:#7f1420}
 .night{--sky:linear-gradient(#17153f,#3b2f8c 45%,#a266b4 74%);--ground:#231a4a;--btn:#ff8a76;--flood:#e0708a;--board:#432b86;--spine:#2a1a58}
+.strait{--sky:linear-gradient(#12406e,#2f7fae 42%,#ffcf5a 76%);--ground:#123a5c;--btn:#ffcf3f;--board:#16406a;--spine:#0e2c4c}
 .sunset{--sky:linear-gradient(#ff6f7a,#ffa86a 40%,#ffe08a 72%);--ground:#8f2f63;--btn:#ffd84d;--board:#0f7f8c;--spine:#0a5a68}
 
 .sheet{position:absolute;inset:0;pointer-events:none}
 .sheet>div{position:absolute;inset:0;overflow:hidden;background:var(--sky)}
-@media(min-width:1100px){.day .sheet,.sunset .sheet{right:-40px}}
-.sunset .sheet{z-index:1}.night .sheet{z-index:2}
+@media(min-width:1200px){.day .sheet,.sunset .sheet,.strait .sheet{right:-40px}}
+.sunset .sheet{z-index:1}.strait .sheet{z-index:2}.night .sheet{z-index:3}
 .torn .sheet{left:-34px;filter:drop-shadow(-5px 0 7px rgba(20,8,40,.42))}
 .torn .sheet::before{content:"";position:absolute;inset:0;background:var(--paper);clip-path:url(#tear)}
 .torn .sheet>div{left:7px;clip-path:url(#tear)}
 .sheet img,.sheet svg{position:absolute}
 .sheet img{filter:drop-shadow(1px 4px 3px rgba(20,8,40,.28))}
-.hills{left:0;bottom:0;width:100%;height:470px}
+.hills{left:0;bottom:0;width:100%;height:498px}
 .hills path{stroke:var(--paper);stroke-width:4;vector-effect:non-scaling-stroke}
-.front{left:0;bottom:0;width:100%;height:222px}
+.front{left:0;bottom:0;width:100%;height:250px}
 .front path{fill:var(--ground);stroke:var(--paper);stroke-width:4;vector-effect:non-scaling-stroke}
 
 /* ── книжка ── */
 .tale a{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-width:560px;padding:178px 20px 22px;color:var(--paper);text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
-.stand{--w:clamp(196px,min(20vw,37svh),440px);--t:calc(var(--w)*.11);width:var(--w);aspect-ratio:412/544;perspective:1300px;margin-bottom:20px;position:relative}
+.stand{--w:clamp(196px,min(17vw,37svh),420px);--t:calc(var(--w)*.11);width:var(--w);aspect-ratio:412/544;perspective:1300px;margin-bottom:20px;position:relative}
 .stand::after{content:"";position:absolute;left:-6%;right:-12%;bottom:-9px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,4,30,.55),transparent)}
 .book,.book *{position:absolute}
 .book{inset:0;z-index:1;transform-style:preserve-3d;transform:rotateX(calc(3deg + var(--rx,0deg))) rotateY(calc(-24deg + var(--ry,0deg)));transition:transform .7s cubic-bezier(.3,.9,.4,1)}
@@ -66,7 +67,7 @@ main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat
 .cover>img{border-radius:0 5px 5px 0}
 .lining{background:radial-gradient(circle,var(--btn) 0 2.500px,transparent 3px) 0 0/26px 26px,radial-gradient(circle,var(--paper) 0 1.500px,transparent 2px) 13px 13px/26px 26px,var(--board);border:7px solid var(--spine);transform:rotateY(180deg)}
 .cover>.bun{inset:auto;width:var(--d);height:auto;left:calc(50% - var(--d)/2);top:var(--y);transform:translateZ(14px);filter:drop-shadow(5px 8px 5px rgba(20,8,40,.4))}
-.day .bun{--d:53%;--y:38.500%}.night .bun{--d:48.500%;--y:39.500%}.sunset .bun{--d:47.500%;--y:38%}
+.day .bun{--d:53%;--y:38.500%}.night .bun{--d:48.500%;--y:39.500%}.sunset .bun{--d:47.500%;--y:38%}.strait .bun{--d:46%;--y:39.500%}
 
 /* герої, складені між сторінками */
 .pop{bottom:var(--b,3%);left:var(--l);width:var(--s);transform-origin:50% 100%;transform:translateZ(0) rotateX(80deg) scale(.5);opacity:0;transition:transform .3s,opacity .12s;filter:drop-shadow(3px 5px 3px rgba(20,8,40,.35))}
@@ -77,8 +78,8 @@ main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat
 .open .pop{opacity:1;transform:translateZ(var(--z)) rotate(var(--r,0deg));transition:transform .75s var(--spring) var(--k),opacity .1s var(--k)}
 
 /* підпис на землі */
-.about{position:relative;min-height:148px;text-align:center;max-width:100%;display:flex;flex-direction:column;align-items:center}
-h2{font-size:clamp(25px,1.900vw,34px);line-height:1.1}
+.about{position:relative;min-height:176px;text-align:center;max-width:100%;display:flex;flex-direction:column;align-items:center}
+h2{font-size:clamp(24px,1.700vw,34px);line-height:1.1}
 .about p{margin:5px 0 11px;max-width:400px;text-wrap:balance}
 .read{margin-top:auto;padding:9px 26px 10px;border-radius:26px;background:var(--btn);color:var(--ink);font-weight:700;font-size:19px;line-height:1.3;transition:transform .2s}
 a:hover .read{transform:translateY(-2px)}
@@ -95,7 +96,7 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
 .sun{overflow:visible}.rays{transform-box:fill-box;transform-origin:50% 50%;animation:turn 90s linear infinite}
 .stars path:nth-child(3n){animation:twinkle 3.4s infinite}.stars path:nth-child(4n+1){animation:twinkle 4.600s 1s infinite}
 
-@media(max-width:1099px){
+@media(max-width:1199px){
   main{grid-template-columns:minmax(0,1fr)}
   .tale{min-height:0}
   .tale a{padding-top:74px}.day a{padding-top:212px}
@@ -122,7 +123,7 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
   </header>
 
   <!-- Щоб додати нову казку, скопіюй один блок <section class="tale torn …">, зміни адресу, тексти й картинки, а кольори опиши поруч із .day/.sunset/.night.
-       Кількість колонок — у правилі main{grid-template-columns:repeat(3,…)}.
+       Кількість колонок — у правилі main{grid-template-columns:repeat(4,…)}.
        .pop — фігурки, що вистрибують: --l ліворуч, --s ширина, --z наскільки близько, --k затримка. -->
 
   <section class="tale day" data-flood="#f2a92f">
@@ -130,8 +131,8 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
       <svg class="sun" viewBox="-60 -60 120 120" style="left:8%;top:44px;width:min(150px,22%)"><g class="rays" id="rays"></g><circle r="29" fill="#f7bd33" stroke="#fffaf0" stroke-width="2.500"/><g fill="#2b1420"><circle cx="-10" cy="-4" r="3.600"/><circle cx="10" cy="-4" r="3.600"/></g><g fill="#ee7b22" opacity=".6"><circle cx="-17" cy="6" r="5"/><circle cx="17" cy="6" r="5"/></g><path d="M-9,7 Q0,16 9,7" fill="none" stroke="#9c1c30" stroke-width="3" stroke-linecap="round"/></svg>
       <img class="cloud" src="assets/day-cloud.webp" alt="" style="left:3%;top:236px;width:170px"><img class="cloud b" src="assets/day-cloud.webp" alt="" style="right:5%;top:196px;width:135px">
       <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#a8d06a" d="M-10,150 C120,60 260,190 420,110 S700,60 810,140 V480 H-10Z"/><path fill="#f2b932" d="M-10,240 C140,160 300,260 460,190 S720,170 810,230 V480 H-10Z"/><path fill="#5fa544" d="M-10,300 C180,240 340,320 520,270 S740,260 810,300 V480 H-10Z"/></svg>
-      <img src="assets/day-birch.webp" alt="" style="left:15%;bottom:206px;width:100px"><img src="assets/day-tree.webp" alt="" style="left:-34px;bottom:176px;width:172px">
-      <img src="assets/day-sunflower.webp" alt="" style="right:9%;bottom:196px;width:74px"><img src="assets/day-sunflower.webp" alt="" style="right:17%;bottom:180px;width:58px"><img src="assets/day-fence.webp" alt="" style="right:3%;bottom:162px;width:150px"><img src="assets/day-mallow.webp" alt="" style="left:21%;bottom:164px;width:50px">
+      <img src="assets/day-birch.webp" alt="" style="left:15%;bottom:234px;width:100px"><img src="assets/day-tree.webp" alt="" style="left:-34px;bottom:204px;width:172px">
+      <img src="assets/day-sunflower.webp" alt="" style="right:9%;bottom:224px;width:74px"><img src="assets/day-sunflower.webp" alt="" style="right:17%;bottom:208px;width:58px"><img src="assets/day-fence.webp" alt="" style="right:3%;bottom:190px;width:150px"><img src="assets/day-mallow.webp" alt="" style="left:21%;bottom:192px;width:50px">
       <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,30 C140,-6 280,44 430,20 S690,8 810,32 V210 H-10Z"/></svg>
     </div></div>
     <a href="kolobok/index.html">
@@ -149,7 +150,7 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
     <div class="sheet" aria-hidden="true"><div>
       <img class="cloud" src="assets/sunset-cloud.webp" alt="" style="right:5%;top:214px;width:150px"><img class="cloud b" src="assets/sunset-cloud.webp" alt="" style="left:9%;top:182px;width:120px">
       <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#d95f92" d="M-10,200 V120 H60 V70 H130 V150 H190 V40 H262 V130 H330 V90 H400 V160 H470 V60 H540 V130 H600 V30 H676 V110 H740 V76 H810 V480 H-10Z"/><path fill="#1f9fb4" d="M-10,216 q34,-16 68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 V480 H-10Z"/><path fill="#f6d9a0" d="M-10,290 C180,262 340,318 520,280 S740,262 810,292 V480 H-10Z"/></svg>
-      <img src="assets/sunset-hotel.webp" alt="" style="right:4%;bottom:178px;width:112px"><img src="assets/sunset-palm.webp" alt="" style="left:7%;bottom:182px;width:150px"><img src="assets/sunset-palm2.webp" alt="" style="right:-7%;bottom:172px;width:132px"><img src="assets/sunset-umbrella.webp" alt="" style="left:2%;bottom:174px;width:88px">
+      <img src="assets/sunset-hotel.webp" alt="" style="right:4%;bottom:206px;width:112px"><img src="assets/sunset-palm.webp" alt="" style="left:7%;bottom:210px;width:150px"><img src="assets/sunset-palm2.webp" alt="" style="right:-7%;bottom:200px;width:132px"><img src="assets/sunset-umbrella.webp" alt="" style="left:2%;bottom:202px;width:88px">
       <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,18 C120,40 260,2 420,24 S690,36 810,12 V210 H-10Z"/></svg>
     </div></div>
     <a href="tramvai/index.html">
@@ -159,7 +160,26 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
         <img class="pop" src="assets/tramvai-tram.webp" alt="" style="--l:5%;--s:92%;--b:17%;--z:14px;--k:.24s"><img class="pop" src="assets/tramvai-zhora.webp" alt="" style="--l:22%;--s:46%;--b:47%;--z:22px;--k:.32s"><img class="pop" src="assets/tramvai-crab.webp" alt="" style="--l:60%;--s:46%;--b:3%;--z:48px;--k:.4s"><img class="pop" src="assets/tramvai-ruta.webp" alt="" style="--l:8%;--s:38%;--b:-2%;--z:72px;--k:.48s"><img class="pop" src="assets/tramvai-flamingo.webp" alt="" style="--l:45%;--s:20%;--b:-4%;--z:92px;--k:.56s">
         <div class="cover"><div class="lining"></div><img src="assets/tramvai-cover.webp" alt=""><img class="bun" src="assets/tramvai-ball.webp" alt=""></div>
       </div></div>
-      <div class="about"><h2>Велика втеча трамвая №6</h2><p>Пригода про найдобріше викрадення на узбережжі. Кермуєш ти!</p><span class="read">Читати казку</span></div>
+      <div class="about"><h2>Велика втеча трамвая №6</h2><p>Найдобріше викрадення на узбережжі. Кермуєш ти!</p><span class="read">Читати казку</span></div>
+    </a>
+  </section>
+
+  <section class="tale torn strait" data-flood="#d9a23a">
+    <div class="sheet" aria-hidden="true"><div>
+      <img class="cloud" src="assets/strait-cloud.webp" alt="" style="right:6%;top:196px;width:140px"><img class="cloud b" src="assets/strait-cloud.webp" alt="" style="left:10%;top:232px;width:118px">
+      <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#3f7f9f" d="M-10,190 L90,120 L170,166 L300,84 L420,170 L560,100 L680,160 L810,110 V480 H-10Z"/><path fill="#2a6f94" d="M-10,226 q34,-16 68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 V480 H-10Z"/></svg>
+      <img src="assets/strait-bridge.webp" alt="" style="left:-6%;bottom:226px;width:112%">
+      <img src="assets/strait-worm.webp" alt="" style="left:4%;bottom:204px;width:96px"><img src="assets/strait-worm.webp" alt="" style="right:5%;bottom:200px;width:84px">
+      <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,22 C140,2 280,38 420,16 S680,4 810,26 V210 H-10Z"/></svg>
+    </div></div>
+    <a href="mist/index.html">
+      <div class="stand"><div class="book">
+        <div class="back"></div><div class="spine"></div><div class="edge"></div><div class="foot"></div>
+        <div class="page"><img src="assets/mist-inside.webp" alt=""></div>
+        <img class="pop" src="assets/mist-mole.webp" alt="" style="--l:60%;--s:40%;--b:36%;--z:12px;--k:.24s"><img class="pop" src="assets/mist-gayka.webp" alt="" style="--l:4%;--s:40%;--b:24%;--z:26px;--k:.32s"><img class="pop" src="assets/mist-botsman.webp" alt="" style="--l:26%;--s:55%;--b:9%;--z:46px;--k:.4s"><img class="pop" src="assets/mist-byte.webp" alt="" style="--l:-2%;--s:36%;--b:-2%;--z:70px;--k:.48s"><img class="pop" src="assets/mist-boat.webp" alt="" style="--l:42%;--s:62%;--b:-5%;--z:92px;--k:.56s;--r:-4deg">
+        <div class="cover"><div class="lining"></div><img src="assets/mist-cover.webp" alt=""><img class="bun" src="assets/mist-ball.webp" alt=""></div>
+      </div></div>
+      <div class="about"><h2>Коти проти Залізного мосту</h2><p>Легенда для старших читачів, з картками «Як було насправді».</p><span class="read">Читати легенду</span></div>
     </a>
   </section>
 
@@ -170,7 +190,7 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
       <svg viewBox="-60 -60 120 120" class="gone" style="right:8%;top:44px;width:min(140px,21%)"><circle r="46" fill="rgba(255,255,255,.05)" stroke="#ffe9a3" stroke-width="2.600" stroke-dasharray="7 8" stroke-linecap="round"/><text y="13" text-anchor="middle" font-family="'Yeseva One',serif" font-size="40" fill="#ffe9a3">?</text></svg>
       <img class="cloud" src="assets/night-cloud.webp" alt="" style="right:4%;top:232px;width:165px"><img class="cloud b" src="assets/night-cloud.webp" alt="" style="left:9%;top:200px;width:130px">
       <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#7a56b0" d="M-10,130 C130,70 260,180 430,120 S690,50 810,130 V480 H-10Z"/><path fill="#55489f" d="M-10,220 C150,170 300,260 470,200 S720,170 810,220 V480 H-10Z"/><path fill="#3a3a86" d="M-10,300 C180,250 340,320 520,270 S740,250 810,290 V480 H-10Z"/></svg>
-      <img src="assets/night-house2.webp" alt="" style="right:20%;bottom:212px;width:92px"><img src="assets/night-house.webp" alt="" style="right:3%;bottom:180px;width:138px"><img src="assets/night-tree2.webp" alt="" style="left:15%;bottom:198px;width:104px"><img src="assets/night-tree.webp" alt="" style="left:2%;bottom:172px;width:142px">
+      <img src="assets/night-house2.webp" alt="" style="right:20%;bottom:240px;width:92px"><img src="assets/night-house.webp" alt="" style="right:3%;bottom:208px;width:138px"><img src="assets/night-tree2.webp" alt="" style="left:15%;bottom:226px;width:104px"><img src="assets/night-tree.webp" alt="" style="left:2%;bottom:200px;width:142px">
       <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,24 C130,44 270,-4 420,22 S680,40 810,14 V210 H-10Z"/></svg>
     </div></div>
     <a href="misiats/index.html">
@@ -180,7 +200,7 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
         <img class="pop" src="assets/misiats-ball.webp" alt="" style="--l:44%;--s:44%;--b:56%;--z:20px;--k:.24s;--r:6deg"><img class="pop" src="assets/misiats-owl.webp" alt="" style="--l:62%;--s:35%;--b:13%;--z:26px;--k:.32s"><img class="pop" src="assets/misiats-magpie.webp" alt="" style="--l:-4%;--s:65%;--b:7%;--z:48px;--k:.4s"><img class="pop" src="assets/misiats-hedgehog.webp" alt="" style="--l:62%;--s:32%;--b:-3%;--z:80px;--k:.5s"><img class="pop" src="assets/misiats-frog.webp" alt="" style="--l:40%;--s:24%;--b:-4%;--z:96px;--k:.56s">
         <div class="cover"><div class="lining"></div><img src="assets/misiats-cover.webp" alt=""><img class="bun" src="assets/misiats-ball.webp" alt=""></div>
       </div></div>
-      <div class="about"><h2>Як Сорока місяць украла</h2><p>Казка на ніч про найзухваліше пограбування на світі. Бери ліхтарик.</p><span class="read">Читати казку</span></div>
+      <div class="about"><h2>Як Сорока місяць украла</h2><p>Найзухваліша крадіжка на світі. Бери ліхтарик.</p><span class="read">Читати казку</span></div>
     </a>
   </section>
 </main>
