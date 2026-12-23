@@ -29,17 +29,19 @@ h1{font-size:clamp(34px,4.4vw,50px);line-height:1.05}
 .sign p{margin:6px auto 0;max-width:38ch;text-wrap:balance}
 
 /* ── полиця: кожна казка — окремий аркуш ── */
-main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .tale{position:relative;display:flex;justify-content:center;min-height:max(100svh,700px)}
 .day{--sky:linear-gradient(#54b7e4,#bfe6ea 52%,#f4f4d4 74%);--ground:#23633f;--btn:#ffd256;--flood:#f2a92f;--board:#b3202c;--spine:#7f1420}
-.night{--sky:linear-gradient(#17153f,#3b2f8c 45%,#a266b4 74%);--ground:#231a4a;--btn:#ff8a76;--flood:#e0708a;--board:#432b86;--spine:#2a1a58;z-index:1}
+.night{--sky:linear-gradient(#17153f,#3b2f8c 45%,#a266b4 74%);--ground:#231a4a;--btn:#ff8a76;--flood:#e0708a;--board:#432b86;--spine:#2a1a58}
+.sunset{--sky:linear-gradient(#ff6f7a,#ffa86a 40%,#ffe08a 72%);--ground:#8f2f63;--btn:#ffd84d;--board:#0f7f8c;--spine:#0a5a68}
 
 .sheet{position:absolute;inset:0;pointer-events:none}
 .sheet>div{position:absolute;inset:0;overflow:hidden;background:var(--sky)}
-@media(min-width:760px){.day .sheet{right:-40px}}
-.night .sheet{left:-34px;filter:drop-shadow(-5px 0 7px rgba(20,8,40,.42))}
-.night .sheet::before{content:"";position:absolute;inset:0;background:var(--paper);clip-path:url(#tear)}
-.night .sheet>div{left:7px;clip-path:url(#tear)}
+@media(min-width:1100px){.day .sheet,.sunset .sheet{right:-40px}}
+.sunset .sheet{z-index:1}.night .sheet{z-index:2}
+.torn .sheet{left:-34px;filter:drop-shadow(-5px 0 7px rgba(20,8,40,.42))}
+.torn .sheet::before{content:"";position:absolute;inset:0;background:var(--paper);clip-path:url(#tear)}
+.torn .sheet>div{left:7px;clip-path:url(#tear)}
 .sheet img,.sheet svg{position:absolute}
 .sheet img{filter:drop-shadow(1px 4px 3px rgba(20,8,40,.28))}
 .hills{left:0;bottom:0;width:100%;height:470px}
@@ -48,8 +50,8 @@ main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat
 .front path{fill:var(--ground);stroke:var(--paper);stroke-width:4;vector-effect:non-scaling-stroke}
 
 /* ── книжка ── */
-.tale a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-width:560px;padding:178px 20px 22px;color:var(--paper);text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
-.stand{--w:clamp(196px,min(24vw,37svh),440px);--t:calc(var(--w)*.11);width:var(--w);aspect-ratio:412/544;perspective:1300px;margin-bottom:20px;position:relative}
+.tale a{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-width:560px;padding:178px 20px 22px;color:var(--paper);text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
+.stand{--w:clamp(196px,min(20vw,37svh),440px);--t:calc(var(--w)*.11);width:var(--w);aspect-ratio:412/544;perspective:1300px;margin-bottom:20px;position:relative}
 .stand::after{content:"";position:absolute;left:-6%;right:-12%;bottom:-9px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,4,30,.55),transparent)}
 .book,.book *{position:absolute}
 .book{inset:0;z-index:1;transform-style:preserve-3d;transform:rotateX(calc(3deg + var(--rx,0deg))) rotateY(calc(-24deg + var(--ry,0deg)));transition:transform .7s cubic-bezier(.3,.9,.4,1)}
@@ -64,19 +66,20 @@ main{position:relative;min-height:100%;display:grid;grid-template-columns:repeat
 .cover>img{border-radius:0 5px 5px 0}
 .lining{background:radial-gradient(circle,var(--btn) 0 2.500px,transparent 3px) 0 0/26px 26px,radial-gradient(circle,var(--paper) 0 1.500px,transparent 2px) 13px 13px/26px 26px,var(--board);border:7px solid var(--spine);transform:rotateY(180deg)}
 .cover>.bun{inset:auto;width:var(--d);height:auto;left:calc(50% - var(--d)/2);top:var(--y);transform:translateZ(14px);filter:drop-shadow(5px 8px 5px rgba(20,8,40,.4))}
-.day .bun{--d:53%;--y:38.500%}.night .bun{--d:48.500%;--y:39.500%}
+.day .bun{--d:53%;--y:38.500%}.night .bun{--d:48.500%;--y:39.500%}.sunset .bun{--d:47.500%;--y:38%}
 
 /* герої, складені між сторінками */
 .pop{bottom:var(--b,3%);left:var(--l);width:var(--s);transform-origin:50% 100%;transform:translateZ(0) rotateX(80deg) scale(.5);opacity:0;transition:transform .3s,opacity .12s;filter:drop-shadow(3px 5px 3px rgba(20,8,40,.35))}
 
+.tale a.open{z-index:5}
 .open .book{transform:rotateX(calc(2deg + var(--rx,0deg))) rotateY(calc(-7deg + var(--ry,0deg))) translateX(9%)}
 .open .cover{transform:translateZ(2px) rotateY(-136deg)}
 .open .pop{opacity:1;transform:translateZ(var(--z)) rotate(var(--r,0deg));transition:transform .75s var(--spring) var(--k),opacity .1s var(--k)}
 
 /* підпис на землі */
-.about{position:relative;min-height:148px;text-align:center;max-width:430px;display:flex;flex-direction:column;align-items:center}
-h2{font-size:clamp(25px,2.500vw,32px);line-height:1.1}
-.about p{margin:5px 0 11px;text-wrap:balance}
+.about{position:relative;min-height:148px;text-align:center;max-width:100%;display:flex;flex-direction:column;align-items:center}
+h2{font-size:clamp(25px,1.900vw,34px);line-height:1.1}
+.about p{margin:5px 0 11px;max-width:400px;text-wrap:balance}
 .read{margin-top:auto;padding:9px 26px 10px;border-radius:26px;background:var(--btn);color:var(--ink);font-weight:700;font-size:19px;line-height:1.3;transition:transform .2s}
 a:hover .read{transform:translateY(-2px)}
 a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
@@ -92,12 +95,12 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
 .sun{overflow:visible}.rays{transform-box:fill-box;transform-origin:50% 50%;animation:turn 90s linear infinite}
 .stars path:nth-child(3n){animation:twinkle 3.4s infinite}.stars path:nth-child(4n+1){animation:twinkle 4.600s 1s infinite}
 
-@media(max-width:759px){
+@media(max-width:1099px){
   main{grid-template-columns:minmax(0,1fr)}
   .tale{min-height:0}
   .tale a{padding-top:74px}.day a{padding-top:212px}
-  .night{margin-top:-16px}.night .sheet{left:0;top:-14px;filter:drop-shadow(0 -4px 6px rgba(20,8,40,.4))}
-  .night .sheet::before{clip-path:url(#tear-top)}.night .sheet>div{left:0;top:7px;clip-path:url(#tear-top)}
+  .torn{margin-top:-16px}.torn .sheet{left:0;top:-14px;filter:drop-shadow(0 -4px 6px rgba(20,8,40,.4))}
+  .torn .sheet::before{clip-path:url(#tear-top)}.torn .sheet>div{left:0;top:7px;clip-path:url(#tear-top)}
   .stand{--w:min(60vw,260px)}
   .sun{left:4%!important;top:150px!important;width:84px!important}.gone{right:3%!important;top:26px!important;width:66px!important}
   .sign{padding:18px 26px 18px;width:calc(100vw - 32px)}
@@ -118,7 +121,8 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
     <p>Книжки-розкладки, у яких герої підводяться просто зі сторінок</p>
   </header>
 
-  <!-- Щоб додати нову казку, скопіюй один блок <section class="tale …">, зміни адресу, тексти й картинки.
+  <!-- Щоб додати нову казку, скопіюй один блок <section class="tale torn …">, зміни адресу, тексти й картинки, а кольори опиши поруч із .day/.sunset/.night.
+       Кількість колонок — у правилі main{grid-template-columns:repeat(3,…)}.
        .pop — фігурки, що вистрибують: --l ліворуч, --s ширина, --z наскільки близько, --k затримка. -->
 
   <section class="tale day" data-flood="#f2a92f">
@@ -141,7 +145,25 @@ a:focus-visible .read{outline:3px solid #fff;outline-offset:3px}
     </a>
   </section>
 
-  <section class="tale night" data-flood="#e0708a">
+  <section class="tale torn sunset" data-flood="#ff9d6b">
+    <div class="sheet" aria-hidden="true"><div>
+      <img class="cloud" src="assets/sunset-cloud.webp" alt="" style="right:5%;top:214px;width:150px"><img class="cloud b" src="assets/sunset-cloud.webp" alt="" style="left:9%;top:182px;width:120px">
+      <svg class="hills" viewBox="0 0 800 470" preserveAspectRatio="none"><path fill="#d95f92" d="M-10,200 V120 H60 V70 H130 V150 H190 V40 H262 V130 H330 V90 H400 V160 H470 V60 H540 V130 H600 V30 H676 V110 H740 V76 H810 V480 H-10Z"/><path fill="#1f9fb4" d="M-10,216 q34,-16 68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 t68,0 V480 H-10Z"/><path fill="#f6d9a0" d="M-10,290 C180,262 340,318 520,280 S740,262 810,292 V480 H-10Z"/></svg>
+      <img src="assets/sunset-hotel.webp" alt="" style="right:4%;bottom:178px;width:112px"><img src="assets/sunset-palm.webp" alt="" style="left:7%;bottom:182px;width:150px"><img src="assets/sunset-palm2.webp" alt="" style="right:-7%;bottom:172px;width:132px"><img src="assets/sunset-umbrella.webp" alt="" style="left:2%;bottom:174px;width:88px">
+      <svg class="front" viewBox="0 0 800 196" preserveAspectRatio="none"><path d="M-10,18 C120,40 260,2 420,24 S690,36 810,12 V210 H-10Z"/></svg>
+    </div></div>
+    <a href="tramvai/index.html">
+      <div class="stand"><div class="book">
+        <div class="back"></div><div class="spine"></div><div class="edge"></div><div class="foot"></div>
+        <div class="page"><img src="assets/tramvai-inside.webp" alt=""></div>
+        <img class="pop" src="assets/tramvai-tram.webp" alt="" style="--l:5%;--s:92%;--b:17%;--z:14px;--k:.24s"><img class="pop" src="assets/tramvai-zhora.webp" alt="" style="--l:22%;--s:46%;--b:47%;--z:22px;--k:.32s"><img class="pop" src="assets/tramvai-crab.webp" alt="" style="--l:60%;--s:46%;--b:3%;--z:48px;--k:.4s"><img class="pop" src="assets/tramvai-ruta.webp" alt="" style="--l:8%;--s:38%;--b:-2%;--z:72px;--k:.48s"><img class="pop" src="assets/tramvai-flamingo.webp" alt="" style="--l:45%;--s:20%;--b:-4%;--z:92px;--k:.56s">
+        <div class="cover"><div class="lining"></div><img src="assets/tramvai-cover.webp" alt=""><img class="bun" src="assets/tramvai-ball.webp" alt=""></div>
+      </div></div>
+      <div class="about"><h2>Велика втеча трамвая №6</h2><p>Пригода про найдобріше викрадення на узбережжі. Кермуєш ти!</p><span class="read">Читати казку</span></div>
+    </a>
+  </section>
+
+  <section class="tale torn night" data-flood="#e0708a">
     <div class="sheet" aria-hidden="true"><div>
       <svg class="stars" id="stars" viewBox="0 0 800 520" preserveAspectRatio="xMidYMin slice" style="left:0;top:0;width:100%;height:520px"></svg>
       <!-- тут мав би бути місяць, але його вкрали -->
